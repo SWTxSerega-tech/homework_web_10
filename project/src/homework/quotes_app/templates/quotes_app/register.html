@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Реєстрація</title></head>
+<body>
+    <h2>Реєстрація нового акаунта (PostgreSQL)</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Зареєструватися</button>
+    </form>
+    <br><a href="{% url 'main' %}">На головну</a>
+</body>
+</html>

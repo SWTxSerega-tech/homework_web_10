@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Додати автора</title></head>
+<body>
+    <h2>Додати автора до MongoDB</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Зберегти</button>
+    </form>
+    <br><a href="{% url 'main' %}">На головну</a>
+</body>
+</html>

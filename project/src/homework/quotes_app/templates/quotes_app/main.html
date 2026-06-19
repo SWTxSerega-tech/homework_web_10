@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head><title>Quotes App</title></head>
+<body>
+    <header>
+        {% if user.is_authenticated %}
+            <p>Вітаємо, {{ user.username }}! 
+                <a href="{% url 'add_author' %}">Додати автора</a> | 
+                <a href="{% url 'add_quote' %}">Додати цитату</a> | 
+                <a href="{% url 'scrape_quotes' %}">Скрапінг сайту</a> |
+                <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                    {% csrf_token %}<button type="submit">Вихід</button>
+                </form>
+            </p>
+        {% else %}
+            <p><a href="{% url 'login' %}">Вхід</a> | <a href="{% url 'register' %}">Реєстрація</a></p>
+        {% endif %}
+    </header>
+
+    <main style="display: flex;">
+        <div style="width: 70%;">
+            <h1>Цитати {% if selected_tag %}із тегом: {{ selected_tag }}{% endif %}</h1>
+            {% for quote in quotes %}
+                <div style="border-bottom: 1px solid #ccc; margin-bottom: 10px; padding-bottom: 10px;">
+                    <p style="font-style: italic; font-size: 1.1em;">{{ quote.quote }}</p>
+                    <p><strong>Автор:</strong> <a href="{% url 'author_detail' quote.author_id_str %}">{{ quote.author_name }}</a></p>
+                    <p><strong>Теги:</strong> 
+                        {% for tag in quote.tags %}
+                            <a href="?tag={{ tag }}" style="margin-right: 5px; background: #eee; padding: 2px 5px; text-decoration: none; color: #333;">{{ tag }}</a> 
+                        {% endfor %}
+                    </p>
+                </div>
+            {% endfor %}
+
+            <div style="margin-top: 20px;">
+                {% if has_previous %}
+                    <a href="?page={{ previous_page_number }}{% if selected_tag %}&tag={{ selected_tag }}{% endif %}">« Назад</a>
+                {% endif %}
+                <span style="margin: 0 15px;">Сторінка {{ page }} з {{ total_pages }}</span>
+                {% if has_next %}
+                    <a href="?page={{ next_page_number }}{% if selected_tag %}&tag={{ selected_tag }}{% endif %}">Вперед »</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div style="width: 30%; padding-left: 20px; border-left: 1px solid #ccc;">
+            <h2>Top Ten tags</h2>
+            <ul>
+                {% for tag in top_tags %}
+                    <li><a href="?tag={{ tag._id }}">{{ tag._id }}</a> ({{ tag.count }})</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </main>
+</body>
+</html>

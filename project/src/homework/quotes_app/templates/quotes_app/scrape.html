@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Скрапінг</title></head>
+<body>
+    <h2>Парсинг сайту quotes.toscrape.com</h2>
+    <p>Натисніть кнопку, щоб запустити BeautifulSoup-скрапер контенту у вашу MongoDB базу даних.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Запустити імпорт даних</button>
+    </form>
+    <br><a href="{% url 'main' %}">Назад</a>
+</body>
+</html>

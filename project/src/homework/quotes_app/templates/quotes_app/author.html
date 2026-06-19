@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>{{ author.fullname }}</title></head>
+<body>
+    <h1>{{ author.fullname }}</h1>
+    <p><strong>Дата народження:</strong> {{ author.born_date }}</p>
+    <p><strong>Місце народження:</strong> {{ author.born_location }}</p>
+    <h3>Біографія:</h3>
+    <p style="line-height: 1.6; max-width: 800px;">{{ author.description }}</p>
+    <br>
+    <a href="{% url 'main' %}">На головну</a>
+</body>
+</html>

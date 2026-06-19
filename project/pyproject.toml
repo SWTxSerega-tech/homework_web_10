@@ -1,0 +1,24 @@
+[project]
+name = "project"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "SWTxSerega-tech",email = "happycraft2468@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "django (>=6.0.6,<7.0.0)",
+    "dotenv (>=0.9.9,<0.10.0)",
+    "sqlalchemy (>=2.0.51,<3.0.0)",
+    "beautifulsoup4 (>=4.15.0,<5.0.0)",
+    "requests (>=2.34.2,<3.0.0)",
+    "pymongo (>=4.17.0,<5.0.0)"
+]
+
+[tool.poetry]
+packages = [{include = "project", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
